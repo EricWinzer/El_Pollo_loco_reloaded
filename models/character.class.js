@@ -76,5 +76,21 @@ class Character extends MovableObject {
     constructor() {
         super();
         this.loadImage(this.imagesIdle[0]);
+        this.loadImages(this.imagesIdle);
+        this.loadImages(this.imagesLongIdle);
+        this.loadImages(this.imagesWalking);
+        this.loadImages(this.imagesJumping);
+        this.loadImages(this.imagesHurt);
+        this.loadImages(this.imagesDead);
+        this.animate();
+    }
+
+    animate() {
+        setInterval(() => {
+            let i = this.currentImage % this.imagesWalking.length;
+            let path = this.imagesWalking[i];
+            this.img = this.imageCache[path];
+            this.currentImage++;
+        }, 100);
     }
 }

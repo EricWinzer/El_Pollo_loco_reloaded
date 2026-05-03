@@ -3,12 +3,17 @@ class Cloud extends MovableObject {
     height = 250;
     width = 360;
 
-    speedX = -0.15; // negativ = nach links
-
+    /*     speedX = -0.15; // negativ = nach links
+     */
     constructor(imagePath, x = 0) {
         super();
         this.x = x;
         this.loadImage(imagePath);
+        this.animate();
+    }
+
+    animate() {
+        this.moveLeft();
     }
 
     update(intervalTime) {

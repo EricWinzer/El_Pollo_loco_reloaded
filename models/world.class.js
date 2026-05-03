@@ -105,9 +105,9 @@ class World {
         this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
 
         this.addObjectsToMap(this.backgroundObjects);
+        this.addObjectsToMap(this.clouds);
         this.addToMap(this.character);
         this.addObjectsToMap(this.enemies);
-        this.addObjectsToMap(this.clouds);
         // Draw() ruft sich immer wieder selbst auf
         let self = this;
         requestAnimationFrame(function () {
