@@ -87,10 +87,23 @@ class Character extends MovableObject {
 
     animate() {
         setInterval(() => {
-            let i = this.currentImage % this.imagesWalking.length;
-            let path = this.imagesWalking[i];
-            this.img = this.imageCache[path];
-            this.currentImage++;
+            if (this.world.keyboard.right) {
+                this.x += this.standardSpeedX;
+                this.otherDirection = false;
+            }
+            if (this.world.keyboard.left) {
+                this.x -= this.standardSpeedX;
+                this.otherDirection = true;
+            }
+        }, this.intervalTime);
+
+        setInterval(() => {
+            if (this.world.keyboard.right || this.world.keyboard.left) {
+                let i = this.currentImage % this.imagesWalking.length;
+                let path = this.imagesWalking[i];
+                this.img = this.imageCache[path];
+                this.currentImage++;
+            }
         }, 100);
     }
 }

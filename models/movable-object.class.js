@@ -4,6 +4,8 @@ class MovableObject extends DrawableObject {
     speedY = 0;
     acceleration = 2.5;
 
+    otherDirection = false;
+
     moveRight() {
         console.log('move right');
     }
