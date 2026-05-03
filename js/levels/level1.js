@@ -13,7 +13,6 @@ const level1 = new Level(
         new Chicken(2200, 100),
         new Chicken(2300, 100),
         new Chicken(2400, 100),
-        new Endboss(),
     ],
     [
         new Cloud('../assets/img/5_background/layers/4_clouds/1.png'),
@@ -122,4 +121,5 @@ const level1 = new Level(
         new Bottle(1500, 0),
         new Bottle(1800, 1),
     ],
+    [new Endboss()],
 );

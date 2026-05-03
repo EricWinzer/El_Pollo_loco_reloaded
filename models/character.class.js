@@ -1,5 +1,5 @@
 class Character extends MovableObject {
-    x = 180;
+    x = 100;
     y = 220;
     height = 220;
     width = 100;
@@ -87,22 +87,23 @@ class Character extends MovableObject {
 
     animate() {
         setInterval(() => {
-            if (this.world.keyboard.right) {
+            if (
+                this.world.keyboard.right &&
+                this.x < this.world.level.level_end_x + this.width - 10
+            ) {
                 this.x += this.standardSpeedX;
                 this.otherDirection = false;
             }
-            if (this.world.keyboard.left) {
+            if (this.world.keyboard.left && this.x - this.width > 0) {
                 this.x -= this.standardSpeedX;
                 this.otherDirection = true;
             }
+            this.world.camera_x = -this.x + 100;
         }, this.intervalTime);
 
         setInterval(() => {
             if (this.world.keyboard.right || this.world.keyboard.left) {
-                let i = this.currentImage % this.imagesWalking.length;
-                let path = this.imagesWalking[i];
-                this.img = this.imageCache[path];
-                this.currentImage++;
+                this.playAnimation(this.imagesWalking);
             }
         }, 100);
     }
