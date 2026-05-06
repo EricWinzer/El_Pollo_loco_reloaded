@@ -3,20 +3,34 @@ class MovableObject extends DrawableObject {
     speedX = 0.15;
     speedY = 0;
     acceleration = 2.5;
+    gravity = true;
+    gravityStarted = false;
 
     otherDirection = false;
 
-    moveRight() {
-        console.log('move right');
-    }
-
-    moveLeft(intervalTime = this.intervalTime) {
+    applyGravity(intervalTime = this.intervalTime) {
+        if (!this.gravity) return;
         setInterval(() => {
-            this.x -= this.speedX;
-        }, intervalTime);
+            if (this.isAboveGround() || this.speedY > 0) {
+                this.y -= this.speedY * intervalTime * 0.01;
+                this.speedY -= this.acceleration * intervalTime * 0.01;
+            }
+        }, this.intervalTime);
     }
 
-    jump() {
-        console.log('jump');
+    isAboveGround() {
+        return this.y < this.groundZero - this.height;
+    }
+
+    moveRight(individualSpeedX = this.speedX) {
+        this.x += individualSpeedX;
+    }
+
+    moveLeft(individualSpeedX = this.speedX) {
+        this.x -= individualSpeedX;
+    }
+
+    jump(distance = 30) {
+        this.speedY = distance;
     }
 }

@@ -82,6 +82,7 @@ class Character extends MovableObject {
         this.loadImages(this.imagesJumping);
         this.loadImages(this.imagesHurt);
         this.loadImages(this.imagesDead);
+        this.applyGravity();
         this.animate();
     }
 
@@ -91,20 +92,27 @@ class Character extends MovableObject {
                 this.world.keyboard.right &&
                 this.x < this.world.level.level_end_x + this.width - 10
             ) {
-                this.x += this.standardSpeedX;
+                this.moveRight(this.standardSpeedX);
                 this.otherDirection = false;
+                //FIXME - Add Walking Sound   this.walkingSound.play();
             }
             if (this.world.keyboard.left && this.x - this.width > 0) {
-                this.x -= this.standardSpeedX;
+                this.moveLeft(this.standardSpeedX);
                 this.otherDirection = true;
+                //FIXME - Add Walking Sound   this.walkingSound.play();
+            }
+            if (this.world.keyboard.up && !this.isAboveGround()) {
+                this.jump(30);
             }
             this.world.camera_x = -this.x + 100;
         }, this.intervalTime);
 
         setInterval(() => {
-            if (this.world.keyboard.right || this.world.keyboard.left) {
+            if (this.isAboveGround()) {
+                this.playAnimation(this.imagesJumping);
+            } else if (this.world.keyboard.right || this.world.keyboard.left) {
                 this.playAnimation(this.imagesWalking);
-            }
+            } else this.playAnimation(this.imagesIdle);
         }, 100);
     }
 }
